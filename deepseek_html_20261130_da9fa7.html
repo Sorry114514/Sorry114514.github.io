@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flowbase — Plan smarter. Ship faster.</title>
+<style>
+:root{--ink:#0b0d17;--muted:#5c6079;--line:#e7e8f0;--soft:#f6f7fc;--accent:#4f46e5;--nav-h:64px}
+*,*:before,*:after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;color:#0b0d17;background:#fff;line-height:1.6;-webkit-text-size-adjust:100%;overflow-x:hidden}
+h1,h2,h3,h4,p,figure,blockquote{margin:0}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
+svg{display:block}
+ul{list-style:none;margin:0;padding:0}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.section{padding:72px 0}
+.section--soft{background:var(--soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.btn{display:inline-block;padding:12px 20px;border-radius:12px;border:1px solid transparent;font-weight:600;font-size:15px;text-align:center;transition:all .18s ease;-webkit-tap-highlight-color:transparent}
+.btn-primary{background:#4f46e5;color:#fff;box-shadow:0 8px 20px -10px rgba(79,70,229,.9)}
+.btn-primary:hover{background:#4338ca;transform:translateY(-1px)}
+.btn-ghost{background:#fff;border-color:var(--line);color:var(--ink)}
+.btn-ghost:hover{border-color:#c9ccdd}
+.btn-light{background:#fff;color:var(--ink)}
+.btn-lg{padding:14px 24px;font-size:16px}
+.btn:active{transform:translateY(0)}
+.nav{position:fixed;top:0;left:0;right:0;height:var(--nav-h);z-index:100;background:#fff;border-bottom:1px solid transparent;transition:border-color .2s,box-shadow .2s}
+.nav.scrolled{border-bottom-color:var(--line);box-shadow:0 8px 24px -20px rgba(0,0,0,.5)}
+.nav-inner{display:flex;align-items:center;height:100%}
+.logo{display:flex;align-items:center;font-weight:800;font-size:17px;letter-spacing:-.02em}
+.logo-mark{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,#6366f1,#a855f7);color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;margin-right:10px}
+.nav-links{display:flex;margin-left:auto;margin-right:auto}
+.nav-links a{padding:8px 13px;border-radius:9px;font-size:14px;color:var(--muted);font-weight:500}
+.nav-links a:hover{color:var(--ink);background:var(--soft)}
+.nav-actions{display:flex;align-items:center}
+.nav-actions .btn{padding:9px 15px;font-size:13.5px;margin-left:8px}
+.burger{display:none;width:40px;height:40px;border:1px solid var(--line);border-radius:10px;background:#fff;padding:0;position:relative;margin-left:8px}
+.burger i{position:absolute;left:50%;top:50%;width:16px;height:2px;background:var(--ink);margin:-1px 0 0 -8px;transition:background .2s}
+.burger i:before,.burger i:after{content:"";position:absolute;left:0;width:16px;height:2px;background:var(--ink);transition:transform .2s,top .2s}
+.burger i:before{top:-5px}
+.burger i:after{top:5px}
+.burger.open i{background:transparent}
+.burger.open i:before{top:0;transform:rotate(45deg)}
+.burger.open i:after{top:0;transform:rotate(-45deg)}
+.hero{position:relative;padding:calc(var(--nav-h) + 64px) 0 60px;text-align:center;overflow:hidden;background:radial-gradient(circle at 50% -20%,rgba(99,102,241,.18),transparent 60%)}
+.badge{display:inline-block;padding:6px 14px;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:13px;color:var(--muted);font-weight:600}
+.badge b{color:var(--accent)}
+.hero h1{margin:22px auto 0;max-width:900px;font-size:40px;line-height:1.1;letter-spacing:-.03em;font-weight:800}
+.grad{background:linear-gradient(100deg,#4f46e5,#a855f7,#ec4899);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{max-width:600px;margin:20px auto 0;color:var(--muted);font-size:17px}
+.signup{display:flex;max-width:500px;margin:30px auto 0;padding:7px;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 20px 40px -28px rgba(11,13,23,.5)}
+.signup input{flex:1;min-width:0;border:0;outline:0;background:transparent;padding:12px 14px;font-size:16px;font-family:inherit;color:var(--ink);border-radius:10px}
+.signup input::placeholder{color:#9aa0b8}
+.signup .btn{flex:none}
+.signup.invalid{border-color:#e5484d;box-shadow:0 0 0 3px rgba(229,72,77,.15)}
+.form-msg{max-width:500px;margin:10px auto 0;min-height:20px;font-size:13.5px;font-weight:600}
+.form-msg.ok{color:#0f9d58}
+.form-msg.err{color:#e5484d}
+.micro{margin:12px auto 0;font-size:13px;color:#8b90a8}
+.trusted{margin-top:56px}
+.trusted p{font-size:11.5px;letter-spacing:.15em;text-transform:uppercase;color:#9aa0b8;font-weight:700;margin-bottom:20px}
+.logos{display:flex;flex-wrap:wrap;justify-content:center;align-items:center}
+.logos span{font-weight:800;font-size:16px;color:#7b809c;margin:8px 22px}
+.eyebrow{display:block;font-size:12px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--accent);margin-bottom:12px}
+.section-head{max-width:640px;margin:0 auto 44px;text-align:center}
+.section-head h2{font-size:31px;line-height:1.15;letter-spacing:-.025em;font-weight:800}
+.section-head p{margin-top:14px;color:var(--muted);font-size:16px}
+.grid{display:grid;gap:20px}
+.grid-3{grid-template-columns:repeat(3,1fr)}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px;transition:transform .2s,box-shadow .2s,border-color .2s}
+.card:hover{transform:translateY(-3px);border-color:#d8dbe9;box-shadow:0 24px 40px -32px rgba(11,13,23,.6)}
+.icon{width:42px;height:42px;border-radius:12px;background:var(--soft);color:var(--accent);display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+.card h3{font-size:17px;font-weight:700;letter-spacing:-.01em;margin-bottom:8px}
+.card p{color:var(--muted);font-size:14.5px}
+.num{width:34px;height:34px;border-radius:10px;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;margin-bottom:16px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;text-align:center}
+.stat b{display:block;font-size:34px;line-height:1.15;font-weight:800;letter-spacing:-.03em;background:linear-gradient(100deg,#4f46e5,#a855f7);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat span{font-size:13.5px;color:var(--muted)}
+.quote{background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px;display:flex;flex-direction:column;gap:18px}
+.quote p{font-size:15px;line-height:1.65;color:#22263c}
+.who{display:flex;align-items:center;gap:12px;margin-top:auto}
+.avatar{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;color:#fff;background:linear-gradient(135deg,#6366f1,#a855f7);flex:none}
+.who b{display:block;font-size:14px}
+.who small{color:var(--muted);font-size:12.5px}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:start}
+.plan{background:#fff;border:1px solid var(--line);border-radius:20px;padding:28px;position:relative}
+.plan--pro{border-color:#c7c4f7;box-shadow:0 30px 60px -40px rgba(79,70,229,.85)}
+.plan .tag{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--accent);color:#fff;font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:5px 12px;border-radius:999px;white-space:nowrap}
+.plan h3{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--muted)}
+.price{display:flex;align-items:flex-end;gap:6px;margin:14px 0 6px}
+.price b{font-size:38px;line-height:1;letter-spacing:-.03em;font-weight:800}
+.price span{font-size:13.5px;color:var(--muted);padding-bottom:4px}
+.plan > p{font-size:14px;color:var(--muted);min-height:44px}
+.plan ul{margin:18px 0 22px;display:grid;gap:10px}
+.plan li{font-size:14px;color:#31354d;padding-left:24px;position:relative}
+.plan li:before{content:"✓";position:absolute;left:0;top:0;color:var(--accent);font-weight:800;font-size:13px}
+.plan .btn{width:100%}
+.faq{max-width:760px;margin:0 auto}
+.qa{background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:12px;overflow:hidden}
+.qa summary{list-style:none;cursor:pointer;padding:18px 22px;font-weight:600;font-size:15.5px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary:after{content:"+";font-size:20px;font-weight:400;color:var(--muted);transition:transform .2s;flex:none}
+.qa[open] summary:after{transform:rotate(45deg)}
+.qa p{padding:0 22px 20px;color:var(--muted);font-size:14.5px;margin:0}
+.cta{background:linear-gradient(120deg,#4f46e5,#7c3aed 55%,#a855f7);border-radius:24px;padding:52px 40px;text-align:center;color:#fff}
+.cta h2{font-size:30px;line-height:1.15;letter-spacing:-.025em;font-weight:800}
+.cta p{color:rgba(255,255,255,.85);margin-top:14px;font-size:16px}
+.cta .btn{margin-top:26px}
+.footer{border-top:1px solid var(--line);padding:56px 0 32px;background:#fff}
+.footer-top{display:grid;grid-template-columns:1.6fr repeat(3,1fr);gap:32px}
+.footer-top p{font-size:14px;color:var(--muted);margin-top:14px;max-width:280px}
+.footer h4{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#9aa0b8;font-weight:700;margin-bottom:14px}
+.footer li{margin-bottom:10px}
+.footer li a{font-size:14px;color:var(--muted)}
+.footer li a:hover{color:var(--accent)}
+.footer-bottom{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:40px;padding-top:24px;font-size:13px;color:#8b90a8}
+.footer-bottom a:hover{color:var(--accent)}
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none;transition:none}
+  .card:hover{transform:none}
+}
+@media (max-width:900px){
+  .hero h1{font-size:34px}
+  .grid-3,.plans{grid-template-columns:1fr 1fr}
+  .stats{grid-template-columns:1fr 1fr;gap:30px}
+  .footer-top{grid-template-columns:1fr 1fr}
+}
+@media (max-width:720px){
+  .nav-links{display:none;position:absolute;top:var(--nav-h);left:0;right:0;background:#fff;border-bottom:1px solid var(--line);flex-direction:column;padding:10px 16px 16px;margin:0;box-shadow:0 20px 30px -24px rgba(0,0,0,.4)}
+  .nav-links.open{display:flex}
+  .nav-links a{padding:12px 10px;border-radius:10px}
+  .burger{display:block}
+  .nav-actions .btn-ghost{display:none}
+  .hero{padding-top:calc(var(--nav-h) + 44px)}
+  .hero h1{font-size:29px}
+  .lede{font-size:16px}
+  .section{padding:56px 0}
+  .section-head h2{font-size:25px}
+  .signup{flex-direction:column;gap:8px;padding:10px;border-radius:18px}
+  .signup input{text-align:center;padding:12px 10px}
+  .signup .btn{width:100%}
+  .grid-3,.plans{grid-template-columns:1fr}
+  .plan--pro{box-shadow:0 24px 50px -40px rgba(79,70,229,.9)}
+  .cta{padding:40px 22px;border-radius:20px}
+  .cta h2{font-size:24px}
+  .footer-top{grid-template-columns:1fr;gap:28px}
+  .footer-bottom{flex-direction:column;align-items:flex-start}
+}
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="wrap nav-inner">
+    <a class="logo" href="#top" aria-label="Flowbase 首页">
+      <span class="logo-mark" aria-hidden="true">F</span>Flowbase
+    </a>
+    <nav class="nav-links" id="navLinks" aria-label="主导航">
+      <a href="#features">功能</a>
+      <a href="#how">工作方式</a>
+      <a href="#pricing">价格</a>
+      <a href="#faq">常见问题</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn btn-ghost" href="#pricing">登录</a>
+      <a class="btn btn-primary" href="#top">免费开始</a>
+      <button class="burger" id="burger" aria-label="打开菜单" aria-expanded="false" aria-controls="navLinks"><i></i></button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <span class="badge">全新 · <b>Flowbase 2.0</b> 支持 AI 冲刺规划</span>
+      <h1>规划更聪明，<span class="grad">交付更迅速</span></h1>
+      <p class="lede">
+        把待办列表、路线图和团队状态放进同一个工作区。
+        Flowbase 让产品团队少开一半的会，多交付一倍的价值。
+      </p>
+      <form class="signup" id="signupForm" novalidate>
+        <input type="email" id="email" name="email" placeholder="输入你的工作邮箱" autocomplete="email" aria-label="工作邮箱">
+        <button type="submit" class="btn btn-primary">免费开始</button>
+      </form>
+      <p class="form-msg" id="formMsg" role="status" aria-live="polite"></p>
+      <p class="micro">免费试用 14 天 · 无需信用卡 · 随时取消</p>
+      <div class="trusted">
+        <p>已被 12,000+ 团队信赖</p>
+        <div class="logos">
+          <span>Northwind</span>
+          <span>Vertex</span>
+          <span>Lumina</span>
+          <span>Kite&amp;Co</span>
+          <span>Orbital</span>
+          <span>Meridian</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="features">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">功能</span>
+        <h2>从想法到上线，每一步都有据可依</h2>
+        <p>不用再在五个工具之间来回切换。规划、追踪、复盘，一处完成。</p>
+      </div>
+      <div class="grid grid-3">
+        <article class="card reveal">
+          <div class="icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg>
+          </div>
+          <h3>AI 冲刺规划</h3>
+          <p>根据历史速度与依赖关系，自动排出下一轮冲刺，冲突项一眼可见。</p>
+        </article>
+        <article class="card reveal">
+          <div class="icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18V8a2 2 0 0 1 2-2h9"/><path d="M15 3l3 3-3 3"/><path d="M20 6v10a2 2 0 0 1-2 2H9"/><path d="M9 21l-3-3 3-3"/></svg>
+          </div>
+          <h3>实时路线图</h3>
+          <p>时间线随进度自动重算，任何改动都会同步到相关成员，不再有信息差。</p>
+        </article>
+        <article class="card reveal">
+          <div class="icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          </div>
+          <h3>自动状态更新</h3>
+          <p>基于提交与代码活动生成周报草稿，写周报从 30 分钟缩短到 30 秒。</p>
+        </article>
+        <article class="card reveal">
+          <div class="icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/></svg>
+          </div>
+          <h3>洞察与分析</h3>
+          <p>周期时间、交付率、瓶颈分布，用真实数据回答“我们为什么慢”。</p>
+        </article>
+        <article class="card reveal">
+          <div class="icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7H6a3 3 0 0 0 0 6h3"/><path d="M15 7h3a3 3 0 0 1 0 6h-3"/><path d="M8 11h8"/><path d="M9 17H6a3 3 0 0 1 0-6"/><path d="M15 17h3a3 3 0 0 0 0-6"/></svg>
+          </div>
+          <h3>50+ 原生集成</h3>
+          <p>GitHub、Slack、Figma、Linear 一键连接，数据双向同步，零配置。</p>
+        </article>
+        <article class="card reveal">
+          <div class="icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.2-2.9 7.6-7 9-4.1-1.4-7-4.8-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg>
+          </div>
+          <h3>企业级安全</h3>
+          <p>SOC 2 Type II、SSO/SAML、细粒度权限与审计日志，开箱即用。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--soft">
+    <div class="wrap">
+      <div class="stats">
+        <div class="stat reveal"><b>42%</b><span>平均交付周期缩短</span></div>
+        <div class="stat reveal"><b>12k+</b><span>全球活跃团队</span></div>
+        <div class="stat reveal"><b>99.99%</b><span>服务可用性</span></div>
+        <div class="stat reveal"><b>4.9/5</b><span>用户平均评分</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="how">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">工作方式</span>
+        <h2>三步，把混乱变成节奏</h2>
+        <p>从导入第一个待办开始，10 分钟内就能跑起完整的规划流程。</p>
+      </div>
+      <div class="grid grid-3">
+        <article class="card reveal">
+          <div class="num">1</div>
+          <h3>连接你的工具</h3>
+          <p>导入 Jira、Linear 或 GitHub Issues，历史数据与团队结构自动映射。</p>
+        </article>
+        <article class="card reveal">
+          <div class="num">2</div>
+          <h3>规划冲刺</h3>
+          <p>拖拽排优先级，AI 给出容量建议与依赖冲突提示，一键生成计划。</p>
+        </article>
+        <article class="card reveal">
+          <div class="num">3</div>
+          <h3>追踪并复盘</h3>
+          <p>看板与燃尽图实时更新，冲刺结束后自动生成复盘报告。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--soft">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">用户评价</span>
+        <h2>团队说好，才算真的好</h2>
+      </div>
+      <div class="grid grid-3">
+        <figure class="quote reveal">
+          <p>“上线三个月，我们的规划会议从每周 4 小时压缩到 40 分钟，而且没人再说‘我不知道现在做到哪了’。”</p>
+          <figcaption class="who">
+            <span class="avatar" aria-hidden="true">LW</span>
+            <span><b>林薇</b><small>产品负责人 · Northwind</small></span>
+          </figcaption>
+        </figure>
+        <figure class="quote reveal">
+          <p>“自动生成的周报让我彻底告别周日晚上补进度。数据比我自己记得还准。”</p>
+          <figcaption class="who">
+            <span class="avatar" aria-hidden="true">MC</span>
+            <span><b>Marcus Chen</b><small>工程经理 · Vertex</small></span>
+          </figcaption>
+        </figure>
+        <figure class="quote reveal">
+          <p>“迁移只花了半天。最有价值的是瓶颈分析——它直接指出我们的评审环节卡了两周。”</p>
+          <figcaption class="who">
+            <span class="avatar" aria-hidden="true">SA</span>
+            <span><b>Sofia Almeida</b><small>研发总监 · Lumina</small></span>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="pricing">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">价格</span>
+        <h2>按团队规模付费，随时可退</h2>
+        <p>所有方案都包含无限项目与无限查看者。年付可享 8 折。</p>
+      </div>
+      <div class="plans">
+        <article class="plan reveal">
+          <h3>Starter</h3>
+          <div class="price"><b>$0</b><span>/ 永久</span></div>
+          <p>适合刚起步的小团队，先把流程跑通。</p>
+          <ul>
+            <li>最多 5 名成员</li>
+            <li>无限项目与看板</li>
+            <li>基础路线图视图</li>
+            <li>3 个集成</li>
+          </ul>
+          <a class="btn btn-ghost" href="#top">免费开始</a>
+        </article>
+        <article class="plan plan--pro reveal">
+          <span class="tag">最受欢迎</span>
+          <h3>Team</h3>
+          <div class="price"><b>$12</b><span>/ 人 / 月</span></div>
+          <p>为成长中的产品团队打造，含全套 AI 能力。</p>
+          <ul>
+            <li>无限成员</li>
+            <li>AI 冲刺规划与容量预测</li>
+            <li>自动周报与瓶颈分析</li>
+            <li>50+ 原生集成</li>
+            <li>优先邮件支持</li>
+          </ul>
+          <a class="btn btn-primary" href="#top">开始 14 天试用</a>
+        </article>
+        <article class="plan reveal">
+          <h3>Enterprise</h3>
+          <div class="price"><b>定制</b></div>
+          <p>面向有合规与规模化需求的组织。</p>
+          <ul>
+            <li>SSO / SAML 与 SCIM</li>
+            <li>细粒度权限与审计日志</li>
+            <li>专属客户成功经理</li>
+            <li>99.99% SLA 与私有部署</li>
+          </ul>
+          <a class="btn btn-ghost" href="#top">联系销售</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--soft" id="faq">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">常见问题</span>
+        <h2>你可能想知道的</h2>
+      </div>
+      <div class="faq">
+        <details class="qa reveal" open>
+          <summary>试用期结束后会自动扣费吗？</summary>
+          <p>不会。试用结束前我们会邮件提醒，若不绑定支付方式，账号会自动降级到免费的 Starter 方案，数据完整保留。</p>
+        </details>
+        <details class="qa reveal">
+          <summary>可以从 Jira 或 Linear 迁移吗？</summary>
+          <p>可以。内置导入器支持 Jira、Linear、GitHub Issues、Trello 与 CSV，历史任务、负责人、标签和评论都会映射过来，通常半天内即可完成。</p>
+        </details>
+        <details class="qa reveal">
+          <summary>数据存储在哪里？是否合规？</summary>
+          <p>默认存储于美国或欧盟区域（可自选）。我们已通过 SOC 2 Type II 认证，遵循 GDPR，并提供数据处理协议（DPA）。</p>
+        </details>
+        <details class="qa reveal">
+          <summary>有免费版本吗？</summary>
+          <p>有。Starter 方案永久免费，最多 5 名成员，包含无限项目与看板，适合小团队长期使用。</p>
+        </details>
+        <details class="qa reveal">
+          <summary>支持私有化部署吗？</summary>
+          <p>Enterprise 方案支持私有云与本地部署，并提供专属的升级与运维支持。请联系销售获取方案评估。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="cta reveal">
+        <h2>准备好交付你最好的作品了吗？</h2>
+        <p>加入 12,000+ 正在用 Flowbase 规划、追踪与交付的团队。免费 14 天，无需信用卡。</p>
+        <a class="btn btn-light btn-lg" href="#top">免费开始试用</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div>
+        <a class="logo" href="#top">
+          <span class="logo-mark" aria-hidden="true">F</span>Flowbase
+        </a>
+        <p>规划更聪明，交付更迅速。为在意品质的产品团队打造的规划工作区。</p>
+      </div>
+      <div>
+        <h4>产品</h4>
+        <ul>
+          <li><a href="#features">功能</a></li>
+          <li><a href="#how">工作方式</a></li>
+          <li><a href="#pricing">价格</a></li>
+          <li><a href="#top">更新日志</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>资源</h4>
+        <ul>
+          <li><a href="#faq">帮助中心</a></li>
+          <li><a href="#top">开发文档</a></li>
+          <li><a href="#top">API 参考</a></li>
+          <li><a href="#top">博客</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>公司</h4>
+        <ul>
+          <li><a href="#top">关于我们</a></li>
+          <li><a href="#top">招聘</a></li>
+          <li><a href="#top">隐私政策</a></li>
+          <li><a href="#top">服务条款</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year">2025</span> Flowbase, Inc. 保留所有权利。</span>
+      <span><a href="#top">隐私</a> · <a href="#top">条款</a> · <a href="#top">服务状态</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+  var nav = document.getElementById('nav');
+  function onScroll() {
+    nav.classList.toggle('scrolled', window.scrollY > 8);
+  }
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+  var burger = document.getElementById('burger');
+  var navLinks = document.getElementById('navLinks');
+  function closeMenu() {
+    burger.classList.remove('open');
+    navLinks.classList.remove('open');
+    burger.setAttribute('aria-expanded', 'false');
+    burger.setAttribute('aria-label', '打开菜单');
+  }
+  burger.addEventListener('click', function () {
+    var open = burger.classList.toggle('open');
+    navLinks.classList.toggle('open', open);
+    burger.setAttribute('aria-expanded', String(open));
+    burger.setAttribute('aria-label', open ? '关闭菜单' : '打开菜单');
+  });
+  navLinks.addEventListener('click', function (e) {
+    if (e.target.closest('a')) closeMenu();
+  });
+  window.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') closeMenu();
+  });
+  window.addEventListener('resize', function () {
+    if (window.innerWidth > 720) closeMenu();
+  });
+  var form = document.getElementById('signupForm');
+  var email = document.getElementById('email');
+  var msg = document.getElementById('formMsg');
+  var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  function setMsg(text, type) {
+    msg.textContent = text;
+    msg.className = 'form-msg' + (type ? ' ' + type : '');
+  }
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var value = email.value.trim();
+    if (!value) {
+      form.classList.add('invalid');
+      setMsg('请填写你的邮箱地址。', 'err');
+      email.focus();
+      return;
+    }
+    if (!EMAIL_RE.test(value)) {
+      form.classList.add('invalid');
+      setMsg('邮箱格式看起来不太对，请检查一下。', 'err');
+      email.focus();
+      return;
+    }
+    form.classList.remove('invalid');
+    setMsg('已收到！请查收邮件完成设置。', 'ok');
+    form.reset();
+  });
+  email.addEventListener('input', function () {
+    if (form.classList.contains('invalid')) {
+      form.classList.remove('invalid');
+      setMsg('', '');
+    }
+  });
+  var items = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('in');
+        io.unobserve(entry.target);
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    items.forEach(function (el, i) {
+      el.style.transitionDelay = (i % 3) * 70 + 'ms';
+      io.observe(el);
+    });
+  } else {
+    items.forEach(function (el) { el.classList.add('in'); });
+  }
+  document.getElementById('year').textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
